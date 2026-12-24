@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Practice — Local Simulator</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f3f5f8}
+*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:980px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:0} .notice{background:#fff4d8;border:1px solid #e8ca78;padding:12px 14px;border-radius:12px;margin:18px 0;color:#624a0c}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:9px;padding:10px 14px;background:#e2e7ef;color:#172033;font-weight:600;cursor:pointer}
+button.active,button.primary{background:#243d70;color:white}
+.panel{display:none;background:white;border:1px solid #e0e5ec;border-radius:16px;padding:20px;margin:12px 0}
+.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{border:1px solid #e0e5ec;border-radius:12px;padding:14px;background:#fbfcfe}
+.muted{color:#657086;font-size:14px}.big{font-size:25px;font-weight:750;margin:8px 0}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:9px;font:inherit}
+.warning{background:#fff0ef;border:1px solid #e9b5b1;padding:12px;border-radius:10px;margin-top:12px}
+.success{background:#edf8f1;border:1px solid #b8ddc4;padding:12px;border-radius:10px;margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #e7ebf0;font-size:14px}
+footer{font-size:12px;color:#657086;margin-top:20px}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>Practice Wallet</h1><span class="muted">Fictional data · Offline simulator</span></header>
+<div class="notice"><strong>Assessment safety:</strong> This is a mock wallet. No blockchain connection or real transaction is possible. Never enter a real recovery phrase, private key, password or one-time code.</div>
+<nav>
+<button class="active" data-tab="home">Overview</button>
+<button data-tab="send">Send</button>
+<button data-tab="receive">Receive</button>
+<button data-tab="activity">Activity</button>
+<button data-tab="safety">Safety & help</button>
+</nav>
+<section id="home" class="panel active">
+<h2>Wallet overview</h2><p class="muted">Demo account · Fictional balances only</p>
+<div class="grid">
+<div class="tile"><div class="muted">Demo total value</div><div class="big">$2,480.00</div></div>
+<div class="tile"><div class="muted">Ethereum network</div><div class="big">0.42 ETH</div><div class="muted">Gas asset for this network</div></div>
+<div class="tile"><div class="muted">USDT</div><div class="big">850.00</div><div class="muted">Demo token balance · network-specific</div></div>
+</div>
+<h3>Before you act</h3><p>Confirm the asset, network, destination, amount and fee. A transaction on a blockchain may be irreversible.</p>
+</section>
+<section id="send" class="panel">
+<h2>Simulated send</h2><p class="muted">Enter fictional details only. This form does not broadcast a transaction.</p>
+<label>Asset</label><select id="asset"><option>USDT</option><option>ETH</option><option>BTC (display only)</option></select>
+<label>Network</label><select id="network"><option>Ethereum</option><option>TRON</option><option>Polygon</option></select>
+<label>Recipient address (fictional)</label><input id="recipient" placeholder="Paste a demo address supplied for the exercise">
+<label>Amount</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 50">
+<div class="tile" style="margin-top:14px"><div class="muted">Illustrative network fee</div><strong id="fee">0.002 ETH</strong><p class="muted">Fee is fictional and changes by selected network. The required gas asset depends on the network.</p></div>
+<div class="warning">Do not proceed if the recipient has not confirmed the exact network and asset. Similar-looking addresses do not prove network compatibility.</div>
+<button class="primary" id="review" style="margin-top:14px">Review simulated transfer</button>
+<div id="reviewbox" aria-live="polite"></div>
+</section>
+<section id="receive" class="panel">
+<h2>Receive assets</h2><p>Before sharing a receiving address, confirm which asset and network the sender will use. A wallet may show different receiving details for different networks.</p>
+<div class="tile"><div class="muted">Fictional demo address</div><strong>0x71C4...9A20</strong><p class="muted">Illustrative EVM-style address only — not a usable destination.</p></div>
+<div class="warning">Never assume an address is compatible with every network. Confirm the receiving wallet or service supports the exact network and token.</div>
+</section>
+<section id="activity" class="panel">
+<h2>Recent activity</h2>
+<table><thead><tr><th>Asset</th><th>Network</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+<tr><td>USDT</td><td>Ethereum</td><td>25.00</td><td>Confirmed (demo)</td></tr>
+<tr><td>ETH</td><td>Ethereum</td><td>0.03</td><td>Pending (demo)</td></tr>
+<tr><td>USDT</td><td>TRON</td><td>10.00</td><td>Failed (demo)</td></tr>
+</tbody></table>
+<p class="muted">A transaction hash and the correct network's block explorer can help verify status. Do not share private credentials.</p>
+</section>
+<section id="safety" class="panel">
+<h2>Safety & troubleshooting</h2>
+<div class="grid">
+<div class="tile"><strong>Recovery phrase</strong><p class="muted">Anyone who obtains it may gain control of the wallet. Legitimate support should not ask you to disclose it.</p></div>
+<div class="tile"><strong>Unexpected token</strong><p class="muted">Do not interact with its website or claim links. Verify token details through trusted sources.</p></div>
+<div class="tile"><strong>Pending transaction</strong><p class="muted">Check the transaction hash on the correct network. Do not submit a duplicate blindly.</p></div>
+<div class="tile"><strong>Missing token</strong><p class="muted">Check the selected network, public address, token contract and transaction status.</p></div>
+</div>
+<div class="warning"><strong>Stop condition:</strong> If a prompt asks for a seed phrase/private key, shows an unexpected recipient or amount, or requests an unexplained approval, stop and verify independently.</div>
+</section>
+<footer>Training prototype only. No wallet provider, external API, blockchain RPC or transaction signing is integrated.</footer>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+}));
+const fees={Ethereum:'0.002 ETH',TRON:'2.5 TRX',Polygon:'0.01 POL'};
+document.getElementById('network').addEventListener('change',e=>document.getElementById('fee').textContent=fees[e.target.value]);
+document.getElementById('review').addEventListener('click',()=>{
+ const asset=document.getElementById('asset').value,network=document.getElementById('network').value;
+ const recipient=document.getElementById('recipient').value.trim(),amount=Number(document.getElementById('amount').value);
+ const box=document.getElementById('reviewbox');
+ if(!recipient||!Number.isFinite(amount)||amount<=0){box.innerHTML='<div class="warning">Enter a fictional recipient and a positive amount to review the simulation.</div>';return;}
+ box.innerHTML='<div class="success"><strong>Simulation review — not a transaction</strong><p>Asset: '+asset+'<br>Network: '+network+'<br>Recipient: '+recipient.replace(/[&<>"']/g,'')+'<br>Amount: '+amount+'<br>Illustrative fee: '+fees[network]+'</p><p>Confirm independently that the recipient supports this exact asset and network. No funds have moved.</p></div>';
+});
+</script></body></html>
