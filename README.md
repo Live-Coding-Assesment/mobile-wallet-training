@@ -2,7 +2,7 @@
 
 **Purpose:** Evaluate practical mobile-cryptocurrency-wallet knowledge, safe decision-making, troubleshooting, and the ability to review AI-generated wallet guidance.
 
-This repository is designed for a **45–60 minute live assessment** using Cursor and Grok. It is not a software-engineering test. Candidates are assessed primarily on wallet knowledge and reasoning, not on how quickly they can write code or produce a polished interface.
+This repository is designed for a **30–40 minutes live assessment** using Cursor and Grok. Candidates are assessed primarily on wallet knowledge and reasoning.
 
 ## Safety boundary
 
